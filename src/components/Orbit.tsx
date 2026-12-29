@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { work } from '@/data/content'
 import { drag, gsap, MOTION, pose, WIDE } from '@/lib/motion'
 
-const PANELS = work.length * 2
+const PANELS = 10
 const COLS = 4
 const ROWS = 2
 const CELL_W = 640
@@ -31,7 +31,7 @@ const VERT = /* glsl */ `
     float height = uRadius * slot * 0.88 / 1.6 * grow;
     float y = (uv.y - 0.5) * height;
     y += ((aIndex + 0.5) / n - 0.5) * uTall * uOpen;
-    y += sin(theta * 2.0 + uTime * 0.7) * uRadius * 0.035 * (1.0 - uOpen);
+    y += sin(theta * 2.0 + uTime * 0.7) * uRadius * 0.015 * (1.0 - uOpen);
     float r = uRadius * (1.0 + uBend * 0.12 * cos((uv.y - 0.5) * 3.0));
 
     vec4 world = modelMatrix * vec4(sin(theta) * r, y, cos(theta) * r, 1.0);
@@ -64,7 +64,7 @@ const FRAG = /* glsl */ `
     vec3 col = texture2D(uAtlas, (cell + uv) / vec2(${COLS.toFixed(1)}, ${ROWS.toFixed(1)})).rgb;
 
     // Far screens sink towards the background colour.
-    col = mix(col, uGround, smoothstep(0.1, -1.0, vDepth) * 0.42);
+    col = mix(col, uGround, smoothstep(0.1, -1.0, vDepth) * 0.6);
     gl_FragColor = vec4(col, mask * uShow);
     #include <colorspace_fragment>
   }
@@ -103,7 +103,7 @@ export default function Orbit() {
     const mm = gsap.matchMedia()
     mm.add({ wide: WIDE, narrow: '(max-width: 899px)', motion: MOTION }, (ctx) => {
       const { wide, motion } = ctx.conditions as { wide: boolean; motion: boolean }
-      Object.assign(pose, { x: 0, y: wide ? 0.1 : 0.2, radius: wide ? 1 : 1.75, open: 0, spin: 0 })
+      Object.assign(pose, wide ? { x: 0.5, y: 0, radius: 0.56, open: 0, spin: 0 } : { x: 0, y: 0.02, radius: 0.92, open: 0, spin: 0 })
       if (!motion) return
 
       const helix = wide ? { x: 0.56, y: 0, radius: 0.36 } : { x: 0, y: 0.68, radius: 0.6 }
@@ -112,18 +112,18 @@ export default function Orbit() {
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom bottom', scrub: true },
         })
-        .to(pose, { ...helix, open: 1, spin: -3.4, duration: 1 })
-        .to(pose, { spin: -6.6, duration: 1 })
+        .to(pose, { ...helix, open: 1, spin: -1.4, duration: 1 })
+        .to(pose, { spin: -2.8, duration: 1 })
 
       gsap.fromTo(
         pose,
-        { ...helix, open: 1, spin: -6.6 },
+        { ...helix, open: 1, spin: -2.8 },
         {
           x: wide ? 0.5 : 0,
           y: wide ? 0.05 : 0.56,
           radius: wide ? 0.58 : 0.8,
           open: 0,
-          spin: -11,
+          spin: -4.8,
           ease: 'none',
           immediateRender: false,
           scrollTrigger: { trigger: '#contact', start: 'top 85%', end: 'top 5%', scrub: true },
@@ -177,7 +177,7 @@ export default function Orbit() {
         uBend: { value: 0 },
         uHalf: { value: 1 },
         uShow: { value: 0 },
-        uGround: { value: new THREE.Color('#ff4a1c') },
+        uGround: { value: new THREE.Color('#eceaf4') },
       }
       const material = new THREE.ShaderMaterial({
         vertexShader: VERT,
@@ -206,7 +206,7 @@ export default function Orbit() {
         if (still) draw(0)
       }
 
-      const now = { x: 0, y: pose.y, radius: 2.1, open: 0, spin: 3.2 }
+      const now = { x: pose.x, y: pose.y, radius: pose.radius * 1.15, open: 0, spin: 0.8 }
       let lastSpin = now.spin
       const draw = (dt: number) => {
         const k = still ? 1 : 1 - Math.exp(-dt * 4.5)
@@ -230,7 +230,7 @@ export default function Orbit() {
         const flat = 1 - now.open
         ring.rotation.set(0.1 + 0.05 * flat, 0, -0.12 * flat - 0.06 * now.open)
         ring.updateMatrixWorld()
-        ring.matrixWorld.multiply(new THREE.Matrix4().makeRotationY(spin - u.uTime.value * 0.16))
+        ring.matrixWorld.multiply(new THREE.Matrix4().makeRotationY(spin - u.uTime.value * 0.07))
 
         u.uHalf.value = -1
         renderer.render(scene, camera)

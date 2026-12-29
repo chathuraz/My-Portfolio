@@ -11,7 +11,7 @@
   --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html { background: var(--vermilion); overflow-x: clip; }
+html { background: var(--mist); overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
@@ -63,7 +63,7 @@ main > section { position: relative; z-index: 4; }
 }
 .btn:hover { background: var(--ink); color: var(--white); }
 .btn-main { background: var(--ink); color: var(--white); }
-.btn-main:hover { background: var(--white); color: var(--ink); }
+.btn-main:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--ink); }
 .btn:disabled { opacity: 0.6; }
 
 /* Nav */
@@ -94,22 +94,15 @@ main > section { position: relative; z-index: 4; }
 /* Hero */
 main > .hero { z-index: auto; height: 100svh; min-height: 34rem; touch-action: pan-y; cursor: grab; user-select: none; overflow: clip; }
 .hero[data-dragging] { cursor: grabbing; }
-.hero h1 {
-  font-size: min(calc((100vw - 2 * var(--gut)) / var(--fit)), 43svh); --fit: 4.95;
-  font-weight: 900; line-height: 0.74; letter-spacing: -0.03em; text-transform: uppercase;
-}
-.name-first, .name-last { position: absolute; z-index: 2; display: block; overflow: clip; padding: 0.02em 0.04em 0.02em 0; }
-.name-first { top: 5.6rem; left: var(--gut); }
-.name-last { bottom: 7.6rem; right: var(--gut); }
+.hero { display: flex; flex-direction: column; justify-content: center; gap: 2.25rem; padding: 5.5rem var(--gut) 3rem; }
+/* The name and text keep the left half to themselves; the ring turns on the right. */
+.hero h1 { position: relative; z-index: 4; font-size: min(10vw, 22svh); font-weight: 850; line-height: 0.92; }
+.name-first, .name-last { display: block; overflow: clip; padding: 0.02em 0.04em 0.1em 0; margin-bottom: -0.1em; }
 .letters { display: flex; }
 .letter { display: block; }
-.hero-foot {
-  position: absolute; z-index: 4; left: var(--gut); right: var(--gut); bottom: 1.75rem;
-  display: flex; align-items: flex-end; gap: 2rem; font-weight: 550;
-}
-.hero-foot p { line-height: 1.35; }
+.hero-text { position: relative; z-index: 4; max-width: 27rem; display: grid; gap: 1.75rem; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.hint { margin-left: auto; }
+.hint { position: absolute; z-index: 4; right: var(--gut); bottom: 1.75rem; font-weight: 500; }
 
 /* Statement */
 .statement { min-height: 220vh; }
@@ -158,7 +151,7 @@ main > .hero { z-index: auto; height: 100svh; min-height: 34rem; touch-action: p
 
 /* Experience */
 .experience, .toolkit, .projects, .record { padding: clamp(6.5rem, 12vw, 11rem) var(--gut); }
-.experience { background: var(--mist); overflow-x: clip; }
+.experience { background: var(--white); overflow-x: clip; }
 .roles { margin-top: clamp(3rem, 7vw, 6rem); display: grid; gap: 3rem; }
 .sheet { padding: clamp(1.75rem, 4.5vw, 4.5rem); display: grid; gap: 2rem 4vw; border-radius: 1.25rem; }
 .role h3 { font-size: clamp(2.6rem, 6vw, 6.5rem); line-height: 0.9; }
@@ -238,9 +231,9 @@ main > .hero { z-index: auto; height: 100svh; min-height: 34rem; touch-action: p
 .contact footer a:hover { text-decoration-thickness: 3px; }
 @media (min-width: 640px) { .contact form { grid-template-columns: 1fr 1fr; } .full, .form-status { grid-column: 1 / -1; } }
 @media (max-width: 899px) {
-  .hero-foot { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .hero { justify-content: space-between; padding-bottom: 2rem; }
+  .hero h1 { font-size: min(19vw, 14svh); }
   .hint { display: none; }
-  .name-last { bottom: 13.5rem; }
   .statement-inner { justify-content: flex-end; }
   .contact { padding-top: 50svh; }
 }
