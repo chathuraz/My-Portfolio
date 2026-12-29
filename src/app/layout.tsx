@@ -1,22 +1,26 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+
+const title = 'Chathura Sajeewa, Laravel developer in Colombo'
+const description =
+  'Associate Software Engineer at 7Needle. Laravel applications, admin panels and interactive 3D campaigns. Open to remote work.'
 
 export const metadata: Metadata = {
-  title: 'Chathura Sajeewa - Software Engineer',
-  description: 'Software Engineer specializing in mobile & web applications, AI solutions, and network development',
+  metadataBase: new URL('https://chathuraz-portfolio.vercel.app'),
+  title,
+  description,
+  openGraph: { title, description, type: 'website', url: '/' },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#ff4a1c' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={archivo.variable}>
+      <body>{children}</body>
     </html>
   )
 }
